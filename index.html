@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Rogaine Track Viewer</title>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <h1>Rogaine Track Viewer</h1>
+        <div id="message" class="message" hidden></div>
+
+        <section>
+          <h2>Карты</h2>
+          <div id="published-block">
+            <h3>На сайте</h3>
+            <div id="published-list" class="list"></div>
+          </div>
+          <h3>В этом браузере</h3>
+          <div id="library-list" class="list"></div>
+          <p id="library-empty" class="hint">Сохранённых карт пока нет. Загрузите и привяжите карту, затем нажмите «Сохранить карту».</p>
+          <div id="current-map" class="summary"></div>
+          <div class="row">
+            <input id="map-name" type="text" placeholder="Название карты" />
+          </div>
+          <div class="row">
+            <button id="map-save" type="button">Сохранить карту</button>
+            <button id="map-new" type="button">Новая карта</button>
+          </div>
+          <div class="row">
+            <button id="site-export" type="button">Экспорт для сайта (zip)</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>1. Карта</h2>
+          <label class="file">Картинка карты (JPG/PNG)
+            <input id="image-input" type="file" accept="image/*" />
+          </label>
+          <div id="image-info" class="muted"></div>
+        </section>
+
+        <section>
+          <h2>2. Привязка</h2>
+          <label class="file">Координаты КП (CSV или GPX)
+            <input id="controls-input" type="file" accept=".csv,.txt,.gpx" />
+          </label>
+          <div class="row">
+            <label>Зона UTM <input id="zone-input" type="text" placeholder="29N" size="4" /></label>
+            <label>Модель
+              <select id="kind-select">
+                <option value="helmert">Гельмерт (сдвиг, поворот, масштаб)</option>
+                <option value="affine">Аффинная (+ растяжение)</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint">Выберите КП в списке и кликните его центр на карте. Точки можно перетаскивать.</p>
+          <div id="controls-list" class="list"></div>
+          <div class="row">
+            <button id="free-point-btn" type="button">+ Своя точка</button>
+          </div>
+          <div id="free-point-form" class="free-point" hidden>
+            <p class="hint">Кликните точку на карте, затем введите координаты:<br />«широта, долгота» или «восток север» в метрах UTM.</p>
+            <input id="free-point-coords" type="text" placeholder="39.7712, -7.9311" />
+            <button id="free-point-add" type="button">Добавить</button>
+            <button id="free-point-cancel" type="button">Отмена</button>
+          </div>
+          <div id="calibration-summary" class="summary"></div>
+          <div id="points-list" class="list"></div>
+          <div class="row">
+            <button id="calibration-export" type="button">Сохранить привязку</button>
+            <label class="button">Загрузить привязку
+              <input id="calibration-input" type="file" accept=".json" hidden />
+            </label>
+            <button id="worldfile-export" type="button">Экспорт .jgw</button>
+          </div>
+          <label class="check"><input id="show-controls" type="checkbox" checked /> Показывать КП по привязке</label>
+        </section>
+
+        <section>
+          <h2>3. Треки</h2>
+          <label class="file">GPX-треки (можно несколько)
+            <input id="tracks-input" type="file" accept=".gpx" multiple />
+          </label>
+          <div id="tracks-list" class="list"></div>
+          <div class="row">
+            <button id="image-export" type="button">Скачать картинку с треками</button>
+          </div>
+          <p class="hint">PNG в исходном размере карты, видимые треки поверх; сама карта не пережимается.</p>
+        </section>
+
+        <p class="muted small">Файлы можно перетаскивать в окно: картинка — карта, .csv — КП, .json — привязка, .gpx — трек.</p>
+      </aside>
+      <main id="map"></main>
+    </div>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
